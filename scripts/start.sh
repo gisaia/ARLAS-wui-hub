@@ -110,6 +110,7 @@ set_default_env_variable ARLAS_HUB_BASE_HREF ""
 set_default_env_variable ARLAS_HUB_APP_PATH ""
 set_default_env_variable ARLAS_TAB_NAME "ARLAS-wui-hub"
 set_default_env_variable ARLAS_DARK_THEME_ENABLED "false"
+set_default_env_variable NGINX_WORKER_PROCESSES "auto"
 
 # All variables that need to be substituted in settings.yaml
 SETTINGS_VARS="ARLAS_WUI_URL
@@ -168,4 +169,4 @@ NGINX_SUBST=$(printf '$%s ' $NGINX_VARS)
 envsubst "$NGINX_SUBST" < /etc/nginx/conf.d/default.conf > /etc/nginx/conf.d/default.conf.tmp
 cat /etc/nginx/conf.d/default.conf.tmp > /etc/nginx/conf.d/default.conf
 
-nginx -g "daemon off;"
+nginx -g "worker_processes ${NGINX_WORKER_PROCESSES}; daemon off;"
